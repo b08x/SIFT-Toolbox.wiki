@@ -21,7 +21,7 @@ The core of the application is the `App.tsx` component, which orchestrates the u
 
 The application is composed of several key components and services that work together to provide the SIFT analysis functionality. The main `AppInternal` component acts as the orchestrator, managing views, state, and user interactions.
 
-Sources: [https://github.com/b08x/SIFT-Toolbox/blob/main/App.tsx:64-80]()
+Sources: [App.tsx:64-80]()
 
 ```mermaid
 graph TD
