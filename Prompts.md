@@ -151,14 +151,14 @@ Similarly, the `parseSourceAssessmentsFromMarkdown` function specifically target
 ```mermaid
 graph TD
     subgraph Parsing in apiHelpers.ts
-        A[Raw Markdown Report] --> B{parseSourceAssessmentsFromMarkdown};
-        B --> C[Find "Assessment of Source Reliability" section];
-        C --> D[Split table content into rows];
-        D --> E[For each row, split into columns];
-        E --> F[Extract name, url, assessment, notes, rating];
-        F --> G[Create SourceAssessment object];
+        A["Raw Markdown Report"] --> B{"parseSourceAssessmentsFromMarkdown"}
+        B --> C["Find 'Assessment of Source Reliability' section"]
+        C --> D["Split table content into rows"]
+        D --> E["For each row, split into columns"]
+        E --> F["Extract name, url, assessment, notes, rating"]
+        F --> G["Create SourceAssessment object"]
     end
-    G --> H[Array of SourceAssessment objects];
+    G --> H["Array of SourceAssessment objects"]
 ```
 
 This flowchart illustrates the process of extracting structured data from a specific section of the AI-generated Markdown text.

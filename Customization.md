@@ -110,11 +110,11 @@ The logic flow for this function is as follows:
 
 ```mermaid
 graph TD
-    A[getTruncatedHistoryForApi] --> B{Provider Type?};
-    B -- GOOGLE_GEMINI --> C[Format for Gemini API];
-    B -- OpenAI/OpenRouter/Mistral --> D[Format for OpenAI API];
-    C --> E[Return { gemini: [...] }];
-    D --> F[Return { openai: [...] }];
+    A["getTruncatedHistoryForApi"] --> B{"Provider Type?"}
+    B -- GOOGLE_GEMINI --> C["Format for Gemini API"]
+    B -- OpenAI/OpenRouter/Mistral --> D["Format for OpenAI API"]
+    C --> E["Return { gemini: [...] }"]
+    D --> F["Return { openai: [...] }"]
 ```
 
 Sources: [utils/apiHelpers.ts:31-72]()
@@ -137,22 +137,22 @@ sequenceDiagram
     participant M as AIModelConfig
     participant P as prompts.ts
 
-    Caller->>+F: Call with modelConfig, customPrompt
+    Caller->>F: Call with modelConfig, customPrompt
     F->>F: Check if customPrompt exists and is not empty
     alt customPrompt is valid
-        F-->>-Caller: Return customPrompt
+        F-->>Caller: Return customPrompt
     else customPrompt is invalid or missing
         F->>M: Check modelConfig.defaultSystemPrompt
         alt defaultSystemPrompt exists
-            F-->>-Caller: Return modelConfig.defaultSystemPrompt
+            F-->>Caller: Return modelConfig.defaultSystemPrompt
         else no defaultSystemPrompt
             F->>M: Check modelConfig.provider
             alt provider is OpenAI, OpenRouter, or Mistral
-                F-->>-Caller: Return generic OpenAI-style prompt
+                F-->>Caller: Return generic OpenAI-style prompt
             else
                 F->>P: Get SIFT_CHAT_SYSTEM_PROMPT
                 P-->>F: Return base prompt
-                F-->>-Caller: Return base prompt
+                F-->>Caller: Return base prompt
             end
         end
     end

@@ -159,7 +159,7 @@ sequenceDiagram
     loop For each event in stream
         App->>App: Accumulates reportText
     end
-    App->>Downloader: downloadMarkdown(fullReportMarkdown)
+    App->>+Downloader: downloadMarkdown(fullReportMarkdown)
     Downloader-->>-User: Browser download is triggered
 ```
 

@@ -157,17 +157,17 @@ The `parseSiftFullCheckReport` function is responsible for converting the raw Ma
 
 ```mermaid
 graph TD
-    A[Raw Markdown from AI] --> B{parseSiftFullCheckReport};
-    B --> C[Normalize Line Endings];
-    C --> D[Extract Preamble];
-    D --> E[Split by Section Headers];
-    E --> F[For each section...];
-    F --> G{Extract Title & Content};
-    G --> H{Filter Junk Code};
-    H --> I{Filter Source Reliability Section};
-    I --> J[ParsedReportSection[]];
-    J --> K[ChatMessageItem Component];
-    K --> L[Render TabbedReport UI];
+    A[Raw Markdown from AI] --> B{parseSiftFullCheckReport}
+    B --> C[Normalize Line Endings]
+    C --> D[Extract Preamble]
+    D --> E[Split by Section Headers]
+    E --> F[For each section...]
+    F --> G{"Extract Title & Content"}
+    G --> H{Filter Junk Code}
+    H --> I{Filter Source Reliability Section}
+    I --> J["ParsedReportSection[]"]
+    J --> K[ChatMessageItem Component]
+    K --> L[Render TabbedReport UI]
 ```
 
 *This flowchart illustrates the process of parsing a raw AI-generated report into structured data for rendering in the UI.*
