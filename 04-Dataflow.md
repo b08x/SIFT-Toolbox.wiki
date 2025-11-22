@@ -260,5 +260,5 @@ The SIFT-Toolbox application employs a centralized state management pattern usin
 
 ### Related Pages
 
-- [High-Level Architecture](Architecture)
-- [Session & Cache Management](Session-Cache)
+- [High-Level Architecture](02-Architecture)
+- [Session & Cache Management](08-Session-Cache)

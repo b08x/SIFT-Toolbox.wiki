@@ -220,4 +220,4 @@ The SIFT-Toolbox UI is a well-structured React application that effectively sepa
 
 ### Related Pages
 
-- [High-Level Architecture](Architecture)
+- [High-Level Architecture](02-Architecture)

@@ -173,5 +173,5 @@ The prompt engineering in SIFT-Toolbox is a multi-layered system that goes beyon
 
 ### Related Pages
 
-- [Report Generation & Parsing](Report-Generation)
-- [AI Provider Integration](AI-Integration)
+- [Report Generation & Parsing](07-Report-Generation)
+- [AI Provider Integration](05-AI-Integration)
