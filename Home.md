@@ -2,16 +2,16 @@
 
 ## Documentation Order
 
-1. [Home: Project Goals & SIFT Methodology](Home.md)
-2. [Getting Started & Setup](Setup.md)
-3. [High-Level Architecture](Architecture.md)
-4. [Core UI Components Overview](UI-Components.md)
-5. [Data Flow & State Management (Zustand)](Dataflow.md)
-6. [AI Provider Integration](AI-Integration.md)
-7. [Prompt Engineering](Prompts.md)
-8. [Report Generation & Parsing](Report-Generation.md)
-9. [Session & Cache Management](Session-Cache.md)
-10. [Extensibility Guide](Customization.md)
+1. [Home: Project Goals & SIFT Methodology](Home)
+2. [Getting Started & Setup](Setup)
+3. [High-Level Architecture](Architecture)
+4. [Core UI Components Overview](UI-Components)
+5. [Data Flow & State Management (Zustand)](Dataflow)
+6. [AI Provider Integration](AI-Integration)
+7. [Prompt Engineering](Prompts)
+8. [Report Generation & Parsing](Report-Generation)
+9. [Session & Cache Management](Session-Cache)
+10. [Extensibility Guide](Customization)
 
 <details>
 <summary>Relevant source files</summary>
@@ -202,4 +202,4 @@ Sources: [components/ChatMessageItem.tsx:87-103]()
 
 ### Related Pages
 
-- [Getting Started & Setup](Setup.md)
+- [Getting Started & Setup](Setup)

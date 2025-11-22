@@ -182,4 +182,4 @@ This architecture allows the tool to adapt to new AI technologies and user requi
 
 ### Related Pages
 
-- [AI Provider Integration](AI-Integration.md)
+- [AI Provider Integration](AI-Integration)

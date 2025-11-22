@@ -183,4 +183,4 @@ Sources: [utils/apiHelpers.ts:74-102](), [App.tsx:94-96](), [store.ts:17]()
 
 ### Related Pages
 
-- [Home: Project Goals & SIFT Methodology](Home.md)
+- [Home: Project Goals & SIFT Methodology](Home)

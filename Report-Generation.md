@@ -186,5 +186,5 @@ The Report Generation and Parsing system is a critical component that adds signi
 
 ### Related Pages
 
-- [AI Provider Integration](AI-Integration.md)
-- [Prompt Engineering](Prompts.md)
+- [AI Provider Integration](AI-Integration)
+- [Prompt Engineering](Prompts)

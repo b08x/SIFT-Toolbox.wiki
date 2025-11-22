@@ -244,5 +244,5 @@ The SIFT-Toolbox architecture is a modern, robust implementation of a specialize
 
 ### Related Pages
 
-- [Data Flow & State Management (Zustand)](Dataflow.md)
-- [AI Provider Integration](AI-Integration.md)
+- [Data Flow & State Management (Zustand)](Dataflow)
+- [AI Provider Integration](AI-Integration)

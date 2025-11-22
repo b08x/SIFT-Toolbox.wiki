@@ -235,6 +235,6 @@ The AI Provider Integration system in SIFT-Toolbox is a well-architected, modula
 
 ### Related Pages
 
-- [High-Level Architecture](Architecture.md)
-- [Prompt Engineering](Prompts.md)
-- [Extensibility Guide](Customization.md)
+- [High-Level Architecture](Architecture)
+- [Prompt Engineering](Prompts)
+- [Extensibility Guide](Customization)
