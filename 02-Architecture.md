@@ -97,7 +97,7 @@ Sources: [store.ts:15-21](), [types.ts:104-114]()
 
 The store is initialized with default values, including the first available Gemini model from the configuration. Actions like `addChatMessage` and `updateChatMessage` are used to immutably update the state, triggering re-renders in components that subscribe to the store.
 
-Sources: [store.ts:63-70]()
+Sources: [store.ts:63-70](https://github.com/b08x/SIFT-Toolbox/blob/main/store.ts)
 
 ## Data Flow and Logic
 
