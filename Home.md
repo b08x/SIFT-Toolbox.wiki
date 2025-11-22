@@ -102,25 +102,15 @@ The `parseSiftFullCheckReport` function is responsible for deconstructing the ra
 
 ```mermaid
 graph TD
-    A[Raw Markdown Text] --> B{Normalize Line Endings}
-    B --> C{Extract Preamble}
-    C --> D{Split Text by Section Headers}
-    D --> E{For each Part}
+    A["Raw Markdown Text"] --> B{"Normalize Line Endings"}
+    B --> C{"Extract Preamble"}
+    C --> D{"Split Text by Section Headers"}
+    D --> E{"For each Part"}
     E --> F{"Match Header (## ✅ Title)"}
-    F --> G{Infer Title if Blank}
-    G --> H{Filter Junk Code Patterns}
-    H --> I{Filter Source Reliability Section}
-    I --> J["ParsedReportSection[] Array"]graph TD
-    A[Raw Markdown Text] --> B{Normalize Line Endings};
-    B --> C{Extract Preamble};
-    C --> D{Split Text by Section Headers};
-    D --> E{For each Part};
-    E --> F{Match Header (## ✅ Title)};
-    F --> G{Infer Title if Blank};
-    G --> H{Filter Junk Code Patterns};
-    H --> I{Filter Source Reliability Section};
-    I --> J[ParsedReportSection[] Array];
-
+    F --> G{"Infer Title if Blank"}
+    G --> H{"Filter Junk Code Patterns"}
+    H --> I{"Filter Source Reliability Section"}
+    I --> J["ParsedReportSection[] Array"]
 ```
 
 This parsing pipeline ensures that the AI's output is cleaned and structured correctly. It specifically filters out hallucinated code blocks and removes the "Assessment of Source Reliability" section, which is handled separately in the UI's sidebar.
