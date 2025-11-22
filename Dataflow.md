@@ -1,10 +1,3 @@
----
-id: page-dataflow
-title: "Data Flow & State Management (Zustand)"
-order: 5
-importance: high
----
-
 <details>
 <summary>Relevant source files</summary>
 The following files were used as context for generating this wiki page:
@@ -14,6 +7,7 @@ The following files were used as context for generating this wiki page:
 - [App.tsx](https://github.com/b08x/SIFT-Toolbox/blob/main/App.tsx)
 - [utils/apiHelpers.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/utils/apiHelpers.ts)
 - [components/ChatMessageItem.tsx](https://github.com/b08x/SIFT-Toolbox/blob/main/components/ChatMessageItem.tsx)
+
 </details>
 
 # Data Flow & State Management (Zustand)
@@ -119,6 +113,7 @@ classDiagram
   ZustandStore *-- AppStateProperties
   ZustandStore *-- AppStateActions
 ```
+
 *This diagram shows the conceptual separation of state properties and actions within the single Zustand store.*
 Sources: [store.ts:12-46]()
 
@@ -130,10 +125,10 @@ Sources: [types.ts]()
 
 ### Key Data Structures
 
-*   **`ChatMessage`**: Represents a single message in the chat interface, sent by either the 'user' or 'ai'. It includes the text content, timestamp, and optional metadata like loading/error states, grounding sources, and uploaded files.
-*   **`SourceAssessment`**: Contains a structured assessment of a web source, including its name, URL, a usefulness assessment, notes, and a rating.
-*   **`UploadedFile`**: Represents a file uploaded by the user, containing its name, MIME type, size, and base64-encoded data.
-*   **`AIModelConfig`**: Defines the configuration for an available AI model, including its ID, provider, supported features (e.g., vision, search), and configurable parameters.
+- **`ChatMessage`**: Represents a single message in the chat interface, sent by either the 'user' or 'ai'. It includes the text content, timestamp, and optional metadata like loading/error states, grounding sources, and uploaded files.
+- **`SourceAssessment`**: Contains a structured assessment of a web source, including its name, URL, a usefulness assessment, notes, and a rating.
+- **`UploadedFile`**: Represents a file uploaded by the user, containing its name, MIME type, size, and base64-encoded data.
+- **`AIModelConfig`**: Defines the configuration for an available AI model, including its ID, provider, supported features (e.g., vision, search), and configurable parameters.
 
 ### Entity Relationship Diagram
 
@@ -171,6 +166,7 @@ erDiagram
     ChatMessage ||--o{ UploadedFile : "can have"
     ChatMessage ||--o{ OriginalQueryInfo : "originates from"
 ```
+
 *This diagram illustrates the core data models and their relationships within the application's state.*
 Sources: [types.ts:24-60, 75-81, 88-97]()
 
@@ -211,6 +207,7 @@ sequenceDiagram
     App_tsx->>ZustandStore: setSourceAssessments(parsed assessments)
     ZustandStore-->>-App_tsx: Final state updated, UI reflects completion
 ```
+
 *This diagram details the flow of data from user interaction to API call and final state update for a SIFT analysis.*
 Sources: [App.tsx:210-264](), [store.ts:22-24]()
 
@@ -243,6 +240,7 @@ sequenceDiagram
     App_tsx->>App_tsx: setIsLoading(false)
     App_tsx-->>-User: File download triggered
 ```
+
 *This diagram shows how data is retrieved from the store to generate a comprehensive report.*
 Sources: [App.tsx:160-209]()
 
@@ -259,6 +257,8 @@ Sources: [components/ChatMessageItem.tsx:75-84](), [utils/apiHelpers.ts:108-110]
 The SIFT-Toolbox application employs a centralized state management pattern using Zustand. This architecture provides a single source of truth, making the application's data flow predictable and easier to debug. State is defined by `AppStateProperties`, modified via `AppStateActions`, and built upon a foundation of strict types from `types.ts`. The main `App.tsx` component orchestrates all state interactions, responding to user events and API calls, while child components receive state via props, ensuring a clean, top-down data flow.
 
 ---
+
 ### Related Pages
-- [High-Level Architecture](03_page-architecture.md)
-- [Session & Cache Management](09_page-session-cache.md)
+
+- [High-Level Architecture](Architecture.md)
+- [Session & Cache Management](Session-Cache.md)

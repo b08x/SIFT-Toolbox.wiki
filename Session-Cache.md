@@ -1,10 +1,3 @@
----
-id: page-session-cache
-title: "Session & Cache Management"
-order: 9
-importance: medium
----
-
 <details>
 <summary>Relevant source files</summary>
 The following files were used as context for generating this wiki page:
@@ -14,6 +7,7 @@ The following files were used as context for generating this wiki page:
 - [utils/cache.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/utils/cache.ts)
 - [store.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/store.ts)
 - [types.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/types.ts)
+
 </details>
 
 # Session & Cache Management
@@ -130,6 +124,7 @@ sequenceDiagram
     Browser-->>Manager: Acknowledges save
     Manager-->>App: Returns
 ```
+
 This flow ensures that the application state is consistently backed up. The save operation is typically triggered by changes in the application state.
 
 Sources: [utils/sessionManager.ts:6-12](), [App.tsx]()
@@ -162,6 +157,7 @@ graph TD
     H --> I[Display Report];
     E --> I;
 ```
+
 This diagram illustrates the decision-making process within the `handleStartSession` function.
 
 Sources: [App.tsx:220-232]()
@@ -203,5 +199,7 @@ When a cached report is loaded, the application also parses the source assessmen
 Sources: [App.tsx:230-231]()
 
 ---
+
 ### Related Pages
-- [Data Flow & State Management (Zustand)](05_page-dataflow.md)
+
+- [Data Flow & State Management (Zustand)](Dataflow.md)

@@ -2,16 +2,16 @@
 
 ## Documentation Order
 
-1. [Home: Project Goals & SIFT Methodology](home.md)
-1. [Getting Started & Setup](setup.md)
-1. [High-Level Architecture](architecture.md)
-1. [Core UI Components Overview](ui-components.md)
-1. [Data Flow & State Management (Zustand)](dataflow.md)
-1. [AI Provider Integration](ai-integration.md)
-1. [Prompt Engineering](prompts.md)
-1. [Report Generation & Parsing](eport-generation.md)
-1. [Session & Cache Management](session-cache.md)
-1. [Extensibility Guide](customization.md)
+1. [Home: Project Goals & SIFT Methodology](Home.md)
+2. [Getting Started & Setup](Setup.md)
+3. [High-Level Architecture](Architecture.md)
+4. [Core UI Components Overview](UI-Components.md)
+5. [Data Flow & State Management (Zustand)](Dataflow.md)
+6. [AI Provider Integration](AI-Integration.md)
+7. [Prompt Engineering](Prompts.md)
+8. [Report Generation & Parsing](Report-Generation.md)
+9. [Session & Cache Management](Session-Cache.md)
+10. [Extensibility Guide](Customization.md)
 
 <details>
 <summary>Relevant source files</summary>
@@ -102,6 +102,15 @@ The `parseSiftFullCheckReport` function is responsible for deconstructing the ra
 
 ```mermaid
 graph TD
+    A[Raw Markdown Text] --> B{Normalize Line Endings}
+    B --> C{Extract Preamble}
+    C --> D{Split Text by Section Headers}
+    D --> E{For each Part}
+    E --> F{"Match Header (## ✅ Title)"}
+    F --> G{Infer Title if Blank}
+    G --> H{Filter Junk Code Patterns}
+    H --> I{Filter Source Reliability Section}
+    I --> J["ParsedReportSection[] Array"]graph TD
     A[Raw Markdown Text] --> B{Normalize Line Endings};
     B --> C{Extract Preamble};
     C --> D{Split Text by Section Headers};
@@ -111,6 +120,7 @@ graph TD
     G --> H{Filter Junk Code Patterns};
     H --> I{Filter Source Reliability Section};
     I --> J[ParsedReportSection[] Array];
+
 ```
 
 This parsing pipeline ensures that the AI's output is cleaned and structured correctly. It specifically filters out hallucinated code blocks and removes the "Assessment of Source Reliability" section, which is handled separately in the UI's sidebar.
@@ -192,4 +202,4 @@ Sources: [components/ChatMessageItem.tsx:87-103]()
 
 ### Related Pages
 
-- [Getting Started & Setup](02_page-setup.md)
+- [Getting Started & Setup](Setup.md)

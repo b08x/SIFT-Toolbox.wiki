@@ -1,10 +1,3 @@
----
-id: page-customization
-title: "Extensibility Guide"
-order: 10
-importance: medium
----
-
 <details>
 <summary>Relevant source files</summary>
 
@@ -45,6 +38,7 @@ export enum AIProvider {
   MISTRAL = 'MISTRAL',
 }
 ```
+
 Sources: [types.ts:133-138]()
 
 ### AIModelConfig Interface
@@ -89,6 +83,7 @@ erDiagram
     AIProvider ||--o{ AIModelConfig : "provides"
     AIModelConfig ||--o{ ModelParameter : "has"
 ```
+
 Sources: [types.ts:14-37, 133-138]()
 
 ## Adding a New AI Provider
@@ -121,6 +116,7 @@ graph TD
     C --> E[Return { gemini: [...] }];
     D --> F[Return { openai: [...] }];
 ```
+
 Sources: [utils/apiHelpers.ts:31-72]()
 
 ## Customizing System Prompts
@@ -128,10 +124,11 @@ Sources: [utils/apiHelpers.ts:31-72]()
 The system prompt sent to the AI is highly customizable and follows a specific hierarchy of overrides. This allows for global, per-model, and per-session prompt configurations. The logic is encapsulated in the `getSystemPromptForSelectedModel` function.
 
 The selection process follows these steps:
-1.  A user-provided `customPrompt` for the current session is used if available.
-2.  If not, the `defaultSystemPrompt` from the selected model's `AIModelConfig` is used.
-3.  If neither is available, a generic prompt is chosen based on the provider (e.g., a specific prompt for OpenAI-compatible models).
-4.  Finally, it falls back to the global `SIFT_CHAT_SYSTEM_PROMPT`.
+
+1. A user-provided `customPrompt` for the current session is used if available.
+2. If not, the `defaultSystemPrompt` from the selected model's `AIModelConfig` is used.
+3. If neither is available, a generic prompt is chosen based on the provider (e.g., a specific prompt for OpenAI-compatible models).
+4. Finally, it falls back to the global `SIFT_CHAT_SYSTEM_PROMPT`.
 
 ```mermaid
 sequenceDiagram
@@ -160,6 +157,7 @@ sequenceDiagram
         end
     end
 ```
+
 Sources: [utils/apiHelpers.ts:8-29](), [prompts.ts:4](), [types.ts:36]()
 
 ## Report Generation
@@ -173,6 +171,7 @@ Sources: [App.tsx:210-231](), [prompts.ts:11-73]()
 ## Summary
 
 The SIFT-Toolbox's extensibility is rooted in its configuration-driven design and modular architecture. Developers can:
+
 - **Add new AI models** by simply defining a new `AIModelConfig` object.
 - **Integrate new AI providers** by updating the `AIProvider` enum and extending logic in the `AgenticApiService` and helper functions.
 - **Customize AI behavior** at multiple levels through a hierarchical system prompt mechanism and by modifying dedicated prompt templates for features like report generation.
@@ -180,5 +179,7 @@ The SIFT-Toolbox's extensibility is rooted in its configuration-driven design an
 This architecture allows the tool to adapt to new AI technologies and user requirements while maintaining a stable core.
 
 ---
+
 ### Related Pages
-- [AI Provider Integration](06_page-ai-integration.md)
+
+- [AI Provider Integration](AI-Integration.md)

@@ -1,10 +1,3 @@
----
-id: page-ui-components
-title: "Core UI Components Overview"
-order: 4
-importance: medium
----
-
 <details>
 <summary>Relevant source files</summary>
 The following files were used as context for generating this wiki page:
@@ -16,6 +9,7 @@ The following files were used as context for generating this wiki page:
 - [types.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/types.ts)
 - [utils/apiHelpers.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/utils/apiHelpers.ts)
 - [prompts.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/prompts.ts)
+
 </details>
 
 # Core UI Components Overview
@@ -61,6 +55,7 @@ graph TD
     AppInternal --> SourceAssessmentModal;
     AppInternal --> ExportAndSourcesMenu;
 ```
+
 This flowchart shows that `AppInternal` decides whether to render the `SessionConfigurationView` for starting a new session or the `LiveConversationView` which contains the main `ChatInterface`. The `ChatInterface` is responsible for rendering the list of `ChatMessageItem` components and the `ChatInputArea`.
 
 Sources: [App.tsx:64-66](), [components/ChatInterface.tsx:39-47](), [components/ChatMessageItem.tsx:102-108]()
@@ -105,15 +100,15 @@ This is the root component that manages the application's lifecycle and high-lev
 
 **Responsibilities:**
 
-*   **View Routing:** Controls whether the `SessionConfigurationView` or `LiveConversationView` is displayed based on the `mainView` state variable.
+- **View Routing:** Controls whether the `SessionConfigurationView` or `LiveConversationView` is displayed based on the `mainView` state variable.
     Sources: [App.tsx:64-66]()
-*   **API Interaction:** Contains the primary logic for handling user messages and report generation. The `handleSendMessage` and `handleStartSession` functions initiate streaming API calls to the `AgenticApiService`.
+- **API Interaction:** Contains the primary logic for handling user messages and report generation. The `handleSendMessage` and `handleStartSession` functions initiate streaming API calls to the `AgenticApiService`.
     Sources: [App.tsx:128](), [App.tsx:244]()
-*   **Stream Handling:** Processes events from the `AgenticApiService` stream. It accumulates text chunks, updates grounding sources, and populates the final AI message in the Zustand store upon completion.
+- **Stream Handling:** Processes events from the `AgenticApiService` stream. It accumulates text chunks, updates grounding sources, and populates the final AI message in the Zustand store upon completion.
     Sources: [App.tsx:166-242]()
-*   **Report Exporting:** Implements the `handleExportReport` function, which synthesizes the chat transcript and source assessments, sends them to the AI for summarization using a specific prompt, and triggers a download.
+- **Report Exporting:** Implements the `handleExportReport` function, which synthesizes the chat transcript and source assessments, sends them to the AI for summarization using a specific prompt, and triggers a download.
     Sources: [App.tsx:405-449](), [prompts.ts:6-10]()
-*   **Modal Management:** Controls the visibility of the `SettingsModal` and `SourceAssessmentModal`.
+- **Modal Management:** Controls the visibility of the `SettingsModal` and `SourceAssessmentModal`.
     Sources: [App.tsx:68](), [App.tsx:93]()
 
 The following sequence diagram illustrates the process of starting a new SIFT session.
@@ -152,6 +147,7 @@ sequenceDiagram
     Store-->>-App: 
     App-->>-ConfigView: 
 ```
+
 This diagram shows the flow from user interaction in the configuration view to the `App` component orchestrating the API call, processing the streamed response, and updating the central Zustand store, which in turn causes the UI to update.
 
 Sources: [App.tsx:244-325](), [store.ts:87-92](), [utils/apiHelpers.ts:114-135]()
@@ -179,15 +175,15 @@ This component is responsible for rendering a single message in the chat history
 
 **Core Functionality:**
 
-*   **Sender Differentiation:** Styles the message differently based on whether the `sender` is `'user'` or `'ai'`.
+- **Sender Differentiation:** Styles the message differently based on whether the `sender` is `'user'` or `'ai'`.
     Sources: [components/ChatMessageItem.tsx:32]()
-*   **Markdown Rendering:** Uses `ReactMarkdown` with `remark-gfm` to render the message `text`, allowing for formatted content like tables, lists, and links.
+- **Markdown Rendering:** Uses `ReactMarkdown` with `remark-gfm` to render the message `text`, allowing for formatted content like tables, lists, and links.
     Sources: [components/ChatMessageItem.tsx:112-114]()
-*   **Specialized Report Rendering:** If a message is identified as the initial SIFT report (`isInitialSIFTReport` is true) and is of type `FULL_CHECK`, it uses the `parseSiftFullCheckReport` utility to split the markdown into sections. These sections are then passed to the `TabbedReport` component for a tabbed view.
+- **Specialized Report Rendering:** If a message is identified as the initial SIFT report (`isInitialSIFTReport` is true) and is of type `FULL_CHECK`, it uses the `parseSiftFullCheckReport` utility to split the markdown into sections. These sections are then passed to the `TabbedReport` component for a tabbed view.
     Sources: [components/ChatMessageItem.tsx:103-107](), [utils/apiHelpers.ts:172-261]()
-*   **Source Link Enhancement:** It creates a map of URLs to their source assessment index. When rendering `<a>` tags, it checks if the link's `href` matches a known source and, if so, attaches an `onClick` handler and displays the source index next to the link.
+- **Source Link Enhancement:** It creates a map of URLs to their source assessment index. When rendering `<a>` tags, it checks if the link's `href` matches a known source and, if so, attaches an `onClick` handler and displays the source index next to the link.
     Sources: [components/ChatMessageItem.tsx:37-44](), [components/ChatMessageItem.tsx:115-125]()
-*   **Loading and Error States:** Displays indicators when a message is in a `isLoading` or `isError` state.
+- **Loading and Error States:** Displays indicators when a message is in a `isLoading` or `isError` state.
     Sources: [components/ChatMessageItem.tsx:32]()
 
 The rendering logic for a message can be visualized as follows:
@@ -211,6 +207,7 @@ graph TD
         end
     end
 ```
+
 This demonstrates the conditional rendering path within `ChatMessageItem`. A special path is taken for initial reports to create a tabbed interface, while all other messages are rendered through a standard Markdown pipeline that enhances source links.
 
 Sources: [components/ChatMessageItem.tsx:102-126](), [utils/apiHelpers.ts:172]()
@@ -220,5 +217,7 @@ Sources: [components/ChatMessageItem.tsx:102-126](), [utils/apiHelpers.ts:172]()
 The SIFT-Toolbox UI is a well-structured React application that effectively separates concerns between state management, component logic, and presentation. The use of a centralized Zustand store provides a single source of truth, simplifying data flow and enabling robust state management across the application. Core components like `App.tsx`, `ChatInterface.tsx`, and `ChatMessageItem.tsx` work in concert to provide a dynamic and interactive experience for conducting SIFT analysis. The system's ability to parse and render complex, structured markdown into specialized UI, such as the tabbed report view, is a key feature that enhances the tool's usability for investigators.
 
 ---
+
 ### Related Pages
-- [High-Level Architecture](03_page-architecture.md)
+
+- [High-Level Architecture](Architecture.md)

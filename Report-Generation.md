@@ -1,10 +1,3 @@
----
-id: page-report-generation
-title: "Report Generation & Parsing"
-order: 8
-importance: high
----
-
 <details>
 <summary>Relevant source files</summary>
 The following files were used as context for generating this wiki page:
@@ -15,6 +8,7 @@ The following files were used as context for generating this wiki page:
 - [prompts.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/prompts.ts)
 - [types.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/types.ts)
 - [services/agenticApiService.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/services/agenticApiService.ts)
+
 </details>
 
 # Report Generation & Parsing
@@ -57,6 +51,7 @@ sequenceDiagram
     U->>U: Formats final markdown (adds title, date)
     U-->>-User: Triggers file download (md/pdf/html)
 ```
+
 This diagram shows the user initiating the export, the UI preparing the data and prompt, the API service managing the AI call, and the final delivery of the formatted report back to the user.
 
 Sources: [App.tsx:184-211](), [services/agenticApiService.ts:67-85]()
@@ -85,12 +80,13 @@ Sources: [utils/apiHelpers.ts](), [components/ChatMessageItem.tsx]()
 The `parseSiftFullCheckReport` function is the primary parser for the initial, detailed SIFT analysis. It takes the raw Markdown text from the AI and splits it into an array of `ParsedReportSection` objects.
 
 The logic follows these steps:
-1.  **Normalization**: Replaces `\r\n` with `\n` to handle different line endings.
-2.  **Preamble Extraction**: Uses a regex to find and extract the "Generated..." and "Language Model-Generated..." lines into a "Report Information" section.
-3.  **Section Splitting**: Uses a regex lookahead `/(?=^\s*(?:##|###)\s*...)/m` to split the remaining text by Markdown headers (`##` or `###`) without consuming them.
-4.  **Header & Content Parsing**: Iterates through the split parts, matching the header line to extract the title. The rest of the part becomes the content.
-5.  **Junk Filtering**: Filters out sections containing common AI-generated boilerplate or code hallucinations using a list of `JUNK_CODE_PATTERNS`.
-6.  **Final Cleanup**: Removes any sections that are left with empty content.
+
+1. **Normalization**: Replaces `\r\n` with `\n` to handle different line endings.
+2. **Preamble Extraction**: Uses a regex to find and extract the "Generated..." and "Language Model-Generated..." lines into a "Report Information" section.
+3. **Section Splitting**: Uses a regex lookahead `/(?=^\s*(?:##|###)\s*...)/m` to split the remaining text by Markdown headers (`##` or `###`) without consuming them.
+4. **Header & Content Parsing**: Iterates through the split parts, matching the header line to extract the title. The rest of the part becomes the content.
+5. **Junk Filtering**: Filters out sections containing common AI-generated boilerplate or code hallucinations using a list of `JUNK_CODE_PATTERNS`.
+6. **Final Cleanup**: Removes any sections that are left with empty content.
 
 The following diagram illustrates the parsing flow:
 
@@ -109,6 +105,7 @@ graph TD
     J --> K[Filter out Empty Sections];
     K --> L[End: Return Array of Sections];
 ```
+
 This process transforms a monolithic Markdown document into a structured format suitable for rendering in a tabbed UI component.
 
 Sources: [utils/apiHelpers.ts:111-201](), [components/ChatMessageItem.tsx:125-130]()
@@ -118,13 +115,14 @@ Sources: [utils/apiHelpers.ts:111-201](), [components/ChatMessageItem.tsx:125-13
 A dedicated function, `parseSourceAssessmentsFromMarkdown`, is used to extract the "Assessment of Source Reliability" table from the report. This information is handled separately from the main report content and displayed in a dedicated sidebar.
 
 The parsing logic is as follows:
-1.  A regex matches the specific section header (`🔴 Assessment of Source Reliability`).
-2.  The content of this section (the table) is captured.
-3.  The content is split by newlines to get individual rows.
-4.  Rows are filtered to keep only those that look like Markdown table rows (starting and ending with `|`).
-5.  Each row is split by `|`, and the columns for source, assessment, notes, and rating are extracted.
-6.  A regex extracts the name and URL from the source column's Markdown link.
-7.  The extracted data is pushed into an array of `SourceAssessment` objects.
+
+1. A regex matches the specific section header (`🔴 Assessment of Source Reliability`).
+2. The content of this section (the table) is captured.
+3. The content is split by newlines to get individual rows.
+4. Rows are filtered to keep only those that look like Markdown table rows (starting and ending with `|`).
+5. Each row is split by `|`, and the columns for source, assessment, notes, and rating are extracted.
+6. A regex extracts the name and URL from the source column's Markdown link.
+7. The extracted data is pushed into an array of `SourceAssessment` objects.
 
 Sources: [utils/apiHelpers.ts:257-293](), [App.tsx:162-171]()
 
@@ -175,6 +173,7 @@ export enum ReportType {
   COMMUNITY_NOTE = 'Community Note',
 }
 ```
+
 This enum is used to determine which prompt to use for a given user request.
 
 Sources: [types.ts:3-7](), [services/agenticApiService.ts:50-52]()
@@ -184,6 +183,8 @@ Sources: [types.ts:3-7](), [services/agenticApiService.ts:50-52]()
 The Report Generation and Parsing system is a critical component that adds significant value to the SIFT-Toolbox by structuring AI-generated content. The generation feature transforms a dynamic chat session into a static, formal document for archival or distribution. The parsing feature enables a more interactive and user-friendly experience by deconstructing complex AI responses into manageable, tabbed sections. This dual functionality is achieved through carefully crafted prompts, robust parsing logic, and a clear data flow orchestrated between the UI, API services, and state management.
 
 ---
+
 ### Related Pages
-- [AI Provider Integration](06_page-ai-integration.md)
-- [Prompt Engineering](07_page-prompts.md)
+
+- [AI Provider Integration](AI-Integration.md)
+- [Prompt Engineering](Prompts.md)

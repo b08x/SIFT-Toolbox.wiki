@@ -1,10 +1,3 @@
----
-id: page-prompts
-title: "Prompt Engineering"
-order: 7
-importance: high
----
-
 <details>
 <summary>Relevant source files</summary>
 The following files were used as context for generating this wiki page:
@@ -15,6 +8,7 @@ The following files were used as context for generating this wiki page:
 - [services/agenticApiService.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/services/agenticApiService.ts)
 - [types.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/types.ts)
 - [components/ChatMessageItem.tsx](https://github.com/b08x/SIFT-Toolbox/blob/main/components/ChatMessageItem.tsx)
+
 </details>
 
 # Prompt Engineering
@@ -37,6 +31,7 @@ The primary system prompt, `SIFT_CHAT_SYSTEM_PROMPT`, instructs the model to act
 // file: prompts.ts:55-63
 export const SIFT_CHAT_SYSTEM_PROMPT = `You are a SIFT (Stop, Investigate, Find, Trace) methodology assistant. You help users fact-check claims, understand context, and analyze information. Follow instructions for specific report types when requested. Provide structured, well-cited responses. Ensure all tables are in Markdown format. You are in a chat session, so maintain conversational context. Handle follow-up questions, and commands like 'another round' or 'read the room' as per the SIFT toolbox guidelines that will be provided in the user's messages. Strive for accuracy, objectivity, and comprehensive analysis. If an image is provided with a user's query, describe it and transcribe any text in it as part of your analysis, as per SIFT guidelines. All structured outputs, especially tables, must be rendered in pure Markdown format; do not use HTML tags. IMPORTANT: You MUST NOT generate programming code (e.g., Python, C++, JavaScript) in your response, unless the user's query is explicitly about analyzing that code. Your purpose is to generate textual reports, not software.`;
 ```
+
 Sources: [prompts.ts:55-63]()
 
 ### System Prompt Selection Logic
@@ -56,6 +51,7 @@ graph TD
     E --> G;
     F --> G;
 ```
+
 This diagram illustrates the decision-making process within the `getSystemPromptForSelectedModel` function.
 
 Sources: [utils/apiHelpers.ts:6-24](), [types.ts:30-30]()
@@ -82,8 +78,8 @@ Sources: [types.ts:121-125]()
 
 The `SIFT_FULL_CHECK_PROMPT` is the most comprehensive prompt. It commands the model to act as a meticulous fact-checker and produce a multi-section Markdown report. A key feature is the two-part process it enforces:
 
-1.  **`<think>` Block:** The model must first output its internal reasoning, query plan, and bias assessment within `<think>` tags. This feature is associated with the `supportsThinking` flag on a model's configuration.
-2.  **Markdown Report:** Following the reasoning block, the model generates the final, structured report with predefined sections like "Verified Facts" and "Errors and Corrections".
+1. **`<think>` Block:** The model must first output its internal reasoning, query plan, and bias assessment within `<think>` tags. This feature is associated with the `supportsThinking` flag on a model's configuration.
+2. **Markdown Report:** Following the reasoning block, the model generates the final, structured report with predefined sections like "Verified Facts" and "Errors and Corrections".
 
 Sources: [prompts.ts:117-179](), [types.ts:28-28]()
 
@@ -112,6 +108,7 @@ sequenceDiagram
     App_tsx->>App_tsx: Prepend title and download markdown
     App_tsx-->>-User: Report downloaded
 ```
+
 This sequence shows how the `handleExportReport` function in `App.tsx` uses the `REPORT_GENERATION_PROMPT` and `REPORT_SYSTEM_PROMPT` to instruct the `AgenticApiService` to generate a final report from the session's history.
 
 Sources: [App.tsx:210-231](), [prompts.ts:14-20, 22-83]()
@@ -132,6 +129,7 @@ sourcesText = `\n\nYou MUST use the following web sources as the primary basis f
 // ...
 mainExecutionPrompt = originalTextPrompt + sourcesText;
 ```
+
 This snippet demonstrates the direct injection of source URLs and titles into the prompt sent to the LLM.
 
 Sources: [services/agenticApiService.ts:317-328]()
@@ -162,6 +160,7 @@ graph TD
     end
     G --> H[Array of SourceAssessment objects];
 ```
+
 This flowchart illustrates the process of extracting structured data from a specific section of the AI-generated Markdown text.
 
 Sources: [utils/apiHelpers.ts:80-111]()
@@ -171,6 +170,8 @@ Sources: [utils/apiHelpers.ts:80-111]()
 The prompt engineering in SIFT-Toolbox is a multi-layered system that goes beyond simple questions. It uses a combination of role-defining system prompts, detailed task-specific instructions, dynamic context injection, and strict output formatting requirements. This allows the application to reliably guide powerful but unpredictable LLMs to perform specific, structured SIFT analyses and produce machine-readable reports, forming the core of the application's functionality.
 
 ---
+
 ### Related Pages
-- [Report Generation & Parsing](08_page-report-generation.md)
-- [AI Provider Integration](06_page-ai-integration.md)
+
+- [Report Generation & Parsing](Report-Generation.md)
+- [AI Provider Integration](AI-Integration.md)

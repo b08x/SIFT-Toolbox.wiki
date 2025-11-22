@@ -1,10 +1,3 @@
----
-id: page-ai-integration
-title: "AI Provider Integration"
-order: 6
-importance: high
----
-
 <details>
 <summary>Relevant source files</summary>
 The following files were used as context for generating this wiki page:
@@ -16,6 +9,7 @@ The following files were used as context for generating this wiki page:
 - [App.tsx](https://github.com/b08x/SIFT-Toolbox/blob/main/App.tsx)
 - [store.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/store.ts)
 - [components/ChatMessageItem.tsx](https://github.com/b08x/SIFT-Toolbox/blob/main/components/ChatMessageItem.tsx)
+
 </details>
 
 # AI Provider Integration
@@ -42,6 +36,7 @@ export enum AIProvider {
   MISTRAL = 'MISTRAL',
 }
 ```
+
 Sources: [types.ts:143-149]()
 
 ### AIModelConfig Interface
@@ -84,6 +79,7 @@ graph TD
     AIModelConfig -- "provider" --> AIProvider
     ChatMessage -- "modelId?" --> AIModelConfig
 ```
+
 Sources: [types.ts](), [store.ts]()
 
 ## AgenticApiService
@@ -120,6 +116,7 @@ constructor(
     this.initializeClients();
 }
 ```
+
 Sources: [services/agenticApiService.ts:25-42]()
 
 ### SIFT Analysis Streaming
@@ -152,6 +149,7 @@ sequenceDiagram
     Service->>App: Yields { type: 'final', fullText: ... }
     Service-->>-App: Stream completes
 ```
+
 This diagram illustrates how the `App.tsx` component initiates a request, the `AgenticApiService` uses helper functions to prepare the prompt and history, calls the underlying AI provider's SDK, and streams back events as they are received.
 
 Sources: [services/agenticApiService.ts:72-84](), [App.tsx:210-217](), [utils/apiHelpers.ts:32-68]()
@@ -163,10 +161,11 @@ Properly constructing the prompt and managing the conversation history are criti
 ### System Prompt Selection
 
 The `getSystemPromptForSelectedModel` function determines the appropriate system prompt to use for a given request. It follows a clear priority order:
-1.  A user-provided custom prompt.
-2.  A model-specific default prompt from `AIModelConfig`.
-3.  A generic, provider-specific prompt.
-4.  The global `SIFT_CHAT_SYSTEM_PROMPT`.
+
+1. A user-provided custom prompt.
+2. A model-specific default prompt from `AIModelConfig`.
+3. A generic, provider-specific prompt.
+4. The global `SIFT_CHAT_SYSTEM_PROMPT`.
 
 ```mermaid
 graph TD
@@ -182,6 +181,7 @@ graph TD
     G --> Z[End];
     H --> Z[End];
 ```
+
 This logic ensures flexibility while maintaining a sensible default behavior.
 
 Sources: [utils/apiHelpers.ts:7-29](), [prompts.ts:4-10]()
@@ -222,6 +222,7 @@ graph TD
     J --> K[Return Array of ParsedReportSection];
     K --> L[Rendered as TabbedReport in UI];
 ```
+
 This process transforms the unstructured text output from the LLM into a structured format that can be rendered as interactive tabs in the UI.
 
 Sources: [utils/apiHelpers.ts:98-193](), [components/ChatMessageItem.tsx:50-55]()
@@ -231,7 +232,9 @@ Sources: [utils/apiHelpers.ts:98-193](), [components/ChatMessageItem.tsx:50-55](
 The AI Provider Integration system in SIFT-Toolbox is a well-architected, modular system that effectively decouples the main application from the specifics of any single AI provider. Through the central `AgenticApiService`, a clear set of data structures in `types.ts`, and intelligent helper functions for prompt and report management, the application can flexibly leverage multiple powerful LLMs. This design ensures maintainability and makes it straightforward to add support for new AI providers or models in the future.
 
 ---
+
 ### Related Pages
-- [High-Level Architecture](03_page-architecture.md)
-- [Prompt Engineering](07_page-prompts.md)
-- [Extensibility Guide](10_page-customization.md)
+
+- [High-Level Architecture](Architecture.md)
+- [Prompt Engineering](Prompts.md)
+- [Extensibility Guide](Customization.md)

@@ -1,10 +1,3 @@
----
-id: page-setup
-title: "Getting Started & Setup"
-order: 2
-importance: high
----
-
 <details>
 <summary>Relevant source files</summary>
 The following files were used as context for generating this wiki page:
@@ -15,6 +8,7 @@ The following files were used as context for generating this wiki page:
 - [store.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/store.ts)
 - [types.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/types.ts)
 - [utils/apiHelpers.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/utils/apiHelpers.ts)
+
 </details>
 
 # SIFT Report Generation and Export
@@ -68,6 +62,7 @@ erDiagram
     ChatMessage ||--o{ ParsedReportSection : "is parsed into"
     ChatMessage ||--o{ SourceAssessment : "can contain"
 ```
+
 *This diagram illustrates how a `ChatMessage`'s text content is the source for both `ParsedReportSection`s (for UI display) and `SourceAssessment`s (for session state).*
 Sources: [types.ts:88-125](), [utils/apiHelpers.ts:104-169]()
 
@@ -81,14 +76,14 @@ Sources: [App.tsx:206-250]()
 
 The process is handled by the `handleExportReport` function in the `App.tsx` component.
 
-1.  **Initiation**: The user triggers the export function.
-2.  **Data Aggregation**: The function retrieves all `chatMessages` and `sourceAssessments` from the Zustand store.
-3.  **Transcript Compilation**: The chat messages are concatenated into a single string, forming a session transcript.
-4.  **Source Table Generation**: The `sourceAssessments` array is formatted into a Markdown table.
-5.  **Prompt Construction**: The transcript and source table are injected into the `REPORT_GENERATION_PROMPT`.
-6.  **API Call**: An `AgenticApiService` instance is created and its `streamSiftAnalysis` method is called. This request includes the constructed prompt and the `REPORT_SYSTEM_PROMPT` to guide the AI's behavior.
-7.  **Response Streaming**: The AI model streams the generated report text back to the client.
-8.  **File Formatting & Download**: The received report text is prepended with a title and metadata, then passed to a utility function (`downloadMarkdown`) to trigger a file download for the user.
+1. **Initiation**: The user triggers the export function.
+2. **Data Aggregation**: The function retrieves all `chatMessages` and `sourceAssessments` from the Zustand store.
+3. **Transcript Compilation**: The chat messages are concatenated into a single string, forming a session transcript.
+4. **Source Table Generation**: The `sourceAssessments` array is formatted into a Markdown table.
+5. **Prompt Construction**: The transcript and source table are injected into the `REPORT_GENERATION_PROMPT`.
+6. **API Call**: An `AgenticApiService` instance is created and its `streamSiftAnalysis` method is called. This request includes the constructed prompt and the `REPORT_SYSTEM_PROMPT` to guide the AI's behavior.
+7. **Response Streaming**: The AI model streams the generated report text back to the client.
+8. **File Formatting & Download**: The received report text is prepended with a title and metadata, then passed to a utility function (`downloadMarkdown`) to trigger a file download for the user.
 
 This sequence is visualized in the diagram below.
 
@@ -114,6 +109,7 @@ sequenceDiagram
     UI->>UI: Assemble full report text
     UI->>User: Trigger markdown file download
 ```
+
 *This diagram shows the end-to-end flow for exporting a final SIFT report, from user interaction to file download.*
 Sources: [App.tsx:226-242](), [prompts.ts:31-97]()
 
@@ -121,10 +117,10 @@ Sources: [App.tsx:226-242](), [prompts.ts:31-97]()
 
 The quality and structure of the generated reports are heavily dependent on a detailed prompting strategy. The system uses two main prompts for final report generation.
 
-*   **`REPORT_SYSTEM_PROMPT`**: This prompt sets the persona for the AI model. It instructs the AI to act as a "senior analyst and editor" whose task is to synthesize findings into a polished, objective, and authoritative report. It establishes the formal tone and high-level goal.
+- **`REPORT_SYSTEM_PROMPT`**: This prompt sets the persona for the AI model. It instructs the AI to act as a "senior analyst and editor" whose task is to synthesize findings into a polished, objective, and authoritative report. It establishes the formal tone and high-level goal.
     Sources: [prompts.ts:29-30]()
 
-*   **`REPORT_GENERATION_PROMPT`**: This is the main task prompt. It provides a rigid structure that the AI must follow, defining the exact sections, headers, and content requirements for the final report. It includes placeholders (`[TRANSCRIPT]`, `[SOURCE_ASSESSMENTS_TABLE]`) that are dynamically filled with session data by the `handleExportReport` function.
+- **`REPORT_GENERATION_PROMPT`**: This is the main task prompt. It provides a rigid structure that the AI must follow, defining the exact sections, headers, and content requirements for the final report. It includes placeholders (`[TRANSCRIPT]`, `[SOURCE_ASSESSMENTS_TABLE]`) that are dynamically filled with session data by the `handleExportReport` function.
     Sources: [prompts.ts:32-97](), [App.tsx:227]()
 
 The `REPORT_GENERATION_PROMPT` mandates the following structure:
@@ -152,12 +148,12 @@ Sources: [utils/apiHelpers.ts:104-169](), [components/ChatMessageItem.tsx:49-54]
 
 The `parseSiftFullCheckReport` function is responsible for converting the raw Markdown text from an initial AI response into an array of `ParsedReportSection` objects.
 
-1.  **Normalization**: The input text is normalized by replacing `\r\n` with `\n` to ensure consistent line endings.
-2.  **Preamble Extraction**: A regular expression (`preambleRegex`) extracts the initial "Generated..." and "Language Model-Generated..." lines into a "Report Information" section.
-3.  **Section Splitting**: The remaining text is split into major sections using a regex (`sectionSplitRegex`) that looks for lines starting with `##` or `###` Markdown headers, often preceded by an emoji.
-4.  **Header and Content Extraction**: Each part is processed to extract the header level (`##` or `###`), title, and the content that follows.
-5.  **Junk Filtering**: The function filters out sections containing common "junk" patterns, such as boilerplate HTML or code hallucinations, using the `JUNK_CODE_PATTERNS` array. The "Assessment of Source Reliability" section is also explicitly filtered out, as it is handled by a separate UI component.
-6.  **Output**: The function returns an array of cleaned, structured `ParsedReportSection` objects.
+1. **Normalization**: The input text is normalized by replacing `\r\n` with `\n` to ensure consistent line endings.
+2. **Preamble Extraction**: A regular expression (`preambleRegex`) extracts the initial "Generated..." and "Language Model-Generated..." lines into a "Report Information" section.
+3. **Section Splitting**: The remaining text is split into major sections using a regex (`sectionSplitRegex`) that looks for lines starting with `##` or `###` Markdown headers, often preceded by an emoji.
+4. **Header and Content Extraction**: Each part is processed to extract the header level (`##` or `###`), title, and the content that follows.
+5. **Junk Filtering**: The function filters out sections containing common "junk" patterns, such as boilerplate HTML or code hallucinations, using the `JUNK_CODE_PATTERNS` array. The "Assessment of Source Reliability" section is also explicitly filtered out, as it is handled by a separate UI component.
+6. **Output**: The function returns an array of cleaned, structured `ParsedReportSection` objects.
 
 ```mermaid
 graph TD
@@ -173,6 +169,7 @@ graph TD
     J --> K[ChatMessageItem Component];
     K --> L[Render TabbedReport UI];
 ```
+
 *This flowchart illustrates the process of parsing a raw AI-generated report into structured data for rendering in the UI.*
 Sources: [utils/apiHelpers.ts:104-169](), [components/ChatMessageItem.tsx:51]()
 
@@ -183,5 +180,7 @@ Alongside report parsing, the system also extracts source reliability assessment
 Sources: [utils/apiHelpers.ts:74-102](), [App.tsx:94-96](), [store.ts:17]()
 
 ---
+
 ### Related Pages
-- [Home: Project Goals & SIFT Methodology](01_page-home.md)
+
+- [Home: Project Goals & SIFT Methodology](Home.md)

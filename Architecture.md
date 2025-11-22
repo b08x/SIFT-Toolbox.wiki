@@ -1,10 +1,3 @@
----
-id: page-architecture
-title: "High-Level Architecture"
-order: 3
-importance: high
----
-
 <details>
 <summary>Relevant source files</summary>
 The following files were used as context for generating this wiki page:
@@ -15,6 +8,7 @@ The following files were used as context for generating this wiki page:
 - [types.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/types.ts)
 - [prompts.ts](https://github.com/b08x/SIFT-Toolbox/blob/main/prompts.ts)
 - [components/ChatMessageItem.tsx](https://github.com/b08x/SIFT-Toolbox/blob/main/components/ChatMessageItem.tsx)
+
 </details>
 
 # High-Level Architecture
@@ -63,6 +57,7 @@ graph TD
     AppInternal -- "Uses Helpers" --> ApiHelpers
     ChatMessageItem -- "Uses Helpers" --> ApiHelpers
 ```
+
 The diagram above illustrates the primary architectural components. The UI components react to changes in the central Zustand store and dispatch actions to it. The `AppInternal` component handles business logic, such as initiating API calls through the `AgenticApiService`, which in turn uses predefined prompts to structure AI requests.
 
 Sources: [App.tsx](), [store.ts](), [utils/apiHelpers.ts]()
@@ -135,6 +130,7 @@ sequenceDiagram
     App->>Store: updateChatMessage(aiMessageId, { isLoading: false, ...finalData })
     App-->>-User: Displays initial SIFT report
 ```
+
 This flow demonstrates how a user action propagates through the system. `handleStartSession` orchestrates the creation of messages, updates the state to reflect loading, and invokes the `AgenticApiService` to fetch the AI's analysis. The response is streamed back and progressively updates the UI.
 
 Sources: [App.tsx:288-322]()
@@ -168,11 +164,12 @@ sequenceDiagram
 ```
 
 This process involves:
-1.  Consolidating all `chatMessages` from the store into a single `transcript` string.
-2.  Formatting the `sourceAssessments` from the store into a Markdown table.
-3.  Injecting the transcript and source table into the `REPORT_GENERATION_PROMPT`.
-4.  Sending this comprehensive prompt to the AI via `AgenticApiService` with a low temperature (`0.2`) for deterministic output.
-5.  Streaming the response and, upon completion, triggering a file download of the final Markdown report.
+
+1. Consolidating all `chatMessages` from the store into a single `transcript` string.
+2. Formatting the `sourceAssessments` from the store into a Markdown table.
+3. Injecting the transcript and source table into the `REPORT_GENERATION_PROMPT`.
+4. Sending this comprehensive prompt to the AI via `AgenticApiService` with a low temperature (`0.2`) for deterministic output.
+5. Streaming the response and, upon completion, triggering a file download of the final Markdown report.
 
 Sources: [App.tsx:220-255](), [prompts.ts:7-86]()
 
@@ -221,6 +218,7 @@ erDiagram
     ChatMessage ||--o{ UploadedFile : "has"
     ChatMessage ||--o| OriginalQueryInfo : "relates to"
 ```
+
 The central data model is `ChatMessage`, which represents a single turn in the conversation. It can contain `groundingSources` (references used by the AI), `uploadedFiles`, and details about the `originalQuery` that initiated an AI response. The `SourceAssessment` model is used to store user-verified information about the reliability of sources encountered during the investigation.
 
 Sources: [types.ts:31-71, 80-92]()
@@ -229,11 +227,11 @@ Sources: [types.ts:31-71, 80-92]()
 
 The application's ability to perform structured SIFT analysis is not inherent to the AI models themselves but is guided by a comprehensive set of system prompts defined in `prompts.ts`. These prompts instruct the AI on its persona, methodology, and required output format.
 
--   **`SIFT_CHAT_SYSTEM_PROMPT`**: A general-purpose prompt that sets the AI's role as a "SIFT methodology assistant." It provides a baseline instruction set for conversational fact-checking and ensures outputs like tables are in Markdown format.
+- **`SIFT_CHAT_SYSTEM_PROMPT`**: A general-purpose prompt that sets the AI's role as a "SIFT methodology assistant." It provides a baseline instruction set for conversational fact-checking and ensures outputs like tables are in Markdown format.
     Sources: [utils/apiHelpers.ts:22-24](), [prompts.ts:101-107]()
--   **`SIFT_FULL_CHECK_PROMPT`**: A more detailed prompt used for the initial, comprehensive analysis. It instructs the AI to be "meticulous and self-critical" and explicitly forbids it from generating programming code.
+- **`SIFT_FULL_CHECK_PROMPT`**: A more detailed prompt used for the initial, comprehensive analysis. It instructs the AI to be "meticulous and self-critical" and explicitly forbids it from generating programming code.
     Sources: [prompts.ts:114-117]()
--   **`REPORT_GENERATION_PROMPT`**: A highly structured prompt used exclusively for the final report generation. It defines a precise 10-section structure that the AI must follow, including "Overarching Claim Analysis," "Verified Facts," and "Errors and Corrections." This prompt is dynamically populated with the full session transcript and source assessment table before being sent to the AI.
+- **`REPORT_GENERATION_PROMPT`**: A highly structured prompt used exclusively for the final report generation. It defines a precise 10-section structure that the AI must follow, including "Overarching Claim Analysis," "Verified Facts," and "Errors and Corrections." This prompt is dynamically populated with the full session transcript and source assessment table before being sent to the AI.
     Sources: [prompts.ts:7-86](), [App.tsx:243]()
 
 This prompt-driven architecture allows for flexible and consistent control over the AI's behavior, ensuring that the application can produce reliable and well-formatted SIFT analysis reports.
@@ -243,6 +241,8 @@ This prompt-driven architecture allows for flexible and consistent control over 
 The SIFT-Toolbox architecture is a modern, robust implementation of a specialized AI chat application. By leveraging a React-based frontend, centralized Zustand state management, and a well-defined service layer, it provides a seamless user experience. The core innovation lies in its sophisticated prompt engineering, which transforms general-purpose large language models into specialized SIFT analysts. The clear separation of concerns between UI, state, services, and prompts makes the system maintainable and extensible.
 
 ---
+
 ### Related Pages
-- [Data Flow & State Management (Zustand)](05_page-dataflow.md)
-- [AI Provider Integration](06_page-ai-integration.md)
+
+- [Data Flow & State Management (Zustand)](Dataflow.md)
+- [AI Provider Integration](AI-Integration.md)
